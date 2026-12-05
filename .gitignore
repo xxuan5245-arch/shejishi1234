@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Local browser preview profiles and generated screenshots
+文献仓库/.edge-*/
+文献仓库/.edge-temp*/
+文献仓库/.edge-nebula*/
+文献仓库/.edge-dump*/
+文献仓库/kg-*.png

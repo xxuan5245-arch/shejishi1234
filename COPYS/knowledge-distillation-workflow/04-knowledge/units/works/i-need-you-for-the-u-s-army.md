@@ -1,0 +1,56 @@
+---
+title: "“我需要你加入美军”海报（“I Need You for the U.S. Army”）"
+name_en: "“I Need You for the U.S. Army”"
+type: work
+sub_type: recruitment_poster
+sources:
+  - citation: "马格林. *世界设计史*：第一卷. 中文版. 江苏凤凰美术出版社, 出版年未载."
+    location: "第 19 章《第一次世界大战》，L73"
+    evidence_ref:
+      doc_id: "2026-margolin-world-design-history-vol1-ch19"
+      source_file: "02-sources/2026-margolin-world-design-history-vol1-ch19/original.md"
+      chapter_id: "ch19"
+      chunk_id: null
+created: 2026-12-02
+updated: 2026-12-02
+confidence: medium
+consensus: tentative
+source_count: 1
+last_verified: 2026-12-02
+review_due: 2027-12-02
+version: 1
+evidence_status: source_backed
+---
+## 描述
+
+弗拉格；山姆大叔手指指向观者（第 19 章，L73）
+
+## 核心内容
+
+- **title_original**: “I Need You for the U.S. Army”
+- **description**: 弗拉格；山姆大叔手指指向观者
+- **note**: 图 19.05
+
+## 在层级体系中的位置
+
+- primary_domain: 未分配
+- primary_dimension: 未分配
+- primary_theme: 未分配
+- topic_memberships: []
+- role_in_theme: 未分配
+- scope_note: 第 19 章批次；待层级审查
+
+## 相关知识元
+
+- 候选关系见 文献仓库/第19章知识元分类.md；本批次暂不写正式 relation。
+
+## 验证状态
+
+- evidence_status: source_backed
+- verification_level: 未定
+- last_verified: 2026-12-02
+- limits: 单一中文译本；未做外部核验。
+
+## 参考文献
+
+1. 马格林. *世界设计史*：第一卷. 中文版. 江苏凤凰美术出版社, 出版年未载.

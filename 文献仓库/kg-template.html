@@ -1,0 +1,1040 @@
+<title>设计史知识图谱</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #f0ede6;
+    --panel: #faf8f3;
+    --panel-2: #f6f2ea;
+    --ink: #1c2426;
+    --muted: #667170;
+    --faint: #8d9693;
+    --line: rgba(28, 36, 38, .14);
+    --line-strong: rgba(28, 36, 38, .24);
+    --accent: #b04c2f;
+    --accent-ink: #fff8f0;
+    --shadow: 0 18px 50px rgba(28, 36, 38, .10);
+    --c-person: #b74b36;
+    --c-institution: #347382;
+    --c-place: #6f8f4e;
+    --c-work: #c08a2e;
+    --c-publication: #7d63a0;
+    --c-term: #476fae;
+    --c-event: #a84f7b;
+    --c-procedure: #5b7f70;
+    --c-family: #8c5a3c;
+    --c-political-entity: #5e6c84;
+    --c-civilization: #9a7b4f;
+    --c-culture: #7f8c4a;
+    --c-building: #8a6a5a;
+    --c-archive: #6b6f76;
+    --c-concept: #6f5c9a;
+    --display: "Spectral", Georgia, serif;
+    --body: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0e1416;
+      --panel: #131b1e;
+      --panel-2: #182225;
+      --ink: #e9e4d8;
+      --muted: #94a3a1;
+      --faint: #6d7c7a;
+      --line: rgba(233, 228, 216, .13);
+      --line-strong: rgba(233, 228, 216, .24);
+      --accent: #e17a52;
+      --accent-ink: #16100d;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .36);
+      --c-person: #e07058;
+      --c-institution: #5fa6b6;
+      --c-place: #9bbd72;
+      --c-work: #e2b25a;
+      --c-publication: #a98bce;
+      --c-term: #7aa2e0;
+      --c-event: #d77aa5;
+      --c-procedure: #84b39f;
+      --c-family: #c08a63;
+      --c-political-entity: #8fa2c4;
+      --c-civilization: #c6a66e;
+      --c-culture: #a9bb6b;
+      --c-building: #b98d78;
+      --c-archive: #9aa0a8;
+      --c-concept: #a48fd0;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1416;
+    --panel: #131b1e;
+    --panel-2: #182225;
+    --ink: #e9e4d8;
+    --muted: #94a3a1;
+    --faint: #6d7c7a;
+    --line: rgba(233, 228, 216, .13);
+    --line-strong: rgba(233, 228, 216, .24);
+    --accent: #e17a52;
+    --accent-ink: #16100d;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .36);
+    --c-person: #e07058;
+    --c-institution: #5fa6b6;
+    --c-place: #9bbd72;
+    --c-work: #e2b25a;
+    --c-publication: #a98bce;
+    --c-term: #7aa2e0;
+    --c-event: #d77aa5;
+    --c-procedure: #84b39f;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    overflow: hidden;
+  }
+  .app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 14px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) auto minmax(260px, 360px);
+    align-items: end;
+    gap: 24px;
+    padding: 0 2px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 4px 0 0;
+    font-family: var(--display);
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 500;
+    letter-spacing: -.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lede {
+    margin: 8px 0 0;
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .top-stats {
+    display: flex;
+    gap: 18px;
+    padding-bottom: 4px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat b {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .search {
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .search input {
+    width: 100%;
+    height: 38px;
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--panel);
+    color: var(--ink);
+    padding: 0 12px 0 34px;
+    font-family: var(--body);
+    font-size: 13px;
+    outline: none;
+  }
+  .search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .search svg {
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    width: 15px;
+    height: 15px;
+    stroke: var(--muted);
+    fill: none;
+    stroke-width: 1.7;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 226px minmax(0, 1fr) 300px;
+    gap: 14px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .rail {
+    padding: 14px;
+    overflow: auto;
+    min-height: 0;
+  }
+  .rail-head, .detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .text-btn {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .04em;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .text-btn:hover { text-decoration: underline; }
+  .type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 8px 0 16px;
+  }
+  .type-btn {
+    display: grid;
+    grid-template-columns: 9px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 8px 6px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .type-btn:hover { background: var(--panel-2); }
+  .type-btn[aria-pressed="false"] { opacity: .38; }
+  .type-btn[aria-pressed="true"] { border-color: var(--line); background: var(--panel-2); }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .type-btn b {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail-note {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .rail-note strong { color: var(--ink); font-weight: 500; }
+
+  .stage {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--panel) 60%, transparent), transparent 70%),
+      var(--panel);
+  }
+  #graph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  #graph.dragging { cursor: grabbing; }
+  .stage-hint {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    padding: 6px 8px;
+    background: color-mix(in srgb, var(--panel) 86%, transparent);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .04em;
+    pointer-events: none;
+  }
+  .tooltip {
+    position: absolute;
+    z-index: 4;
+    pointer-events: none;
+    max-width: 250px;
+    padding: 9px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    transform: translate(12px, 12px);
+    display: none;
+  }
+  .tooltip strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 14px;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+  .tooltip span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.4;
+  }
+
+  .detail {
+    padding: 16px;
+    overflow: auto;
+    min-height: 0;
+  }
+  .detail h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .detail .en {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 7px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .chip .dot { width: 7px; height: 7px; }
+  .meta {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: 66px 1fr;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .meta-row dt {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+  .meta-row dd { margin: 0; color: var(--ink); }
+  .empty {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .empty .big {
+    display: block;
+    font-family: var(--display);
+    font-size: 42px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .chapter-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .chapter-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .chapter-row b {
+    font-family: var(--mono);
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 2px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+
+  @media (max-width: 1080px) {
+    .top { grid-template-columns: 1fr minmax(240px, 320px); }
+    .top-stats { display: none; }
+    main { grid-template-columns: 200px minmax(0, 1fr); }
+    .detail { grid-column: 1 / -1; max-height: 190px; }
+  }
+  @media (max-width: 720px) {
+    body { overflow: auto; }
+    .app { height: auto; min-height: 100%; padding-block: 12px; }
+    .top { grid-template-columns: 1fr; gap: 12px; }
+    .search { width: 100%; }
+    main { display: flex; flex-direction: column; }
+    .rail { max-height: none; }
+    .type-list { display: grid; grid-template-columns: 1fr 1fr; }
+    .stage { height: 62vh; min-height: 420px; }
+    .detail { max-height: none; }
+    .foot { flex-direction: column; gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  /* Deep-space skin: one deliberate dark world for the network */
+  :root, :root[data-theme="light"], :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #04070d;
+    --panel: rgba(7, 13, 24, .82);
+    --panel-2: rgba(13, 23, 40, .78);
+    --ink: #e7f1ff;
+    --muted: #8fa8c9;
+    --faint: #5c7394;
+    --line: rgba(130, 175, 235, .16);
+    --line-strong: rgba(130, 190, 255, .30);
+    --accent: #67ddff;
+    --accent-ink: #03121a;
+    --shadow: 0 0 70px rgba(0, 0, 0, .55);
+    --c-person: #ff6f6f;
+    --c-family: #ffb86b;
+    --c-institution: #5ee7ff;
+    --c-political-entity: #9d8cff;
+    --c-civilization: #ffd166;
+    --c-culture: #7dffb2;
+    --c-place: #54d98c;
+    --c-building: #d6a77a;
+    --c-work: #ffb347;
+    --c-publication: #c792ff;
+    --c-archive: #93a4c4;
+    --c-term: #6ea8ff;
+    --c-concept: #b388ff;
+    --c-event: #ff79c6;
+    --c-procedure: #64e0c0;
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 50% 28%, #0d1a31 0%, #050a13 55%, #02040a 100%);
+  }
+  .panel {
+    background: rgba(7, 13, 24, .72);
+    border-color: rgba(130, 175, 235, .18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+  }
+  .stage {
+    background:
+      radial-gradient(ellipse at 50% 45%, rgba(24, 54, 92, .30) 0%, rgba(5, 10, 18, 0) 62%),
+      #04070d;
+  }
+  .rail, .detail { backdrop-filter: blur(8px); }
+  .type-btn:hover { background: rgba(103, 221, 255, .06); }
+  .type-btn[aria-pressed="true"] { background: rgba(103, 221, 255, .075); border-color: rgba(103, 221, 255, .18); }
+  .search input { background: rgba(5, 11, 20, .86); }
+  .stage-hint { background: rgba(5, 11, 20, .78); }
+  .tooltip { background: rgba(7, 14, 26, .96); box-shadow: 0 0 34px rgba(0, 0, 0, .55); }
+  .foot { color: #6f88a8; }
+</style>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="eyebrow">World Design History · Vol. I</div>
+      <h1>设计史<em>知识图谱</em></h1>
+      <p class="lede">3,291 条候选构成力导向网络。颜色表示十五类，连线表示类型归属与来源章归属；可拖拽节点、缩放和平移。</p>
+    </div>
+    <div class="top-stats" aria-label="图谱统计">
+      <div class="stat"><b id="statTotal">3,291</b><span>Candidates</span></div>
+      <div class="stat"><b>15</b><span>Types</span></div>
+      <div class="stat"><b>20</b><span>Sources</span></div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+      <input id="search" type="search" placeholder="搜索名称、英文名或章节…" autocomplete="off" aria-label="搜索知识元">
+    </div>
+  </header>
+
+  <main>
+    <aside class="rail panel" aria-label="类型筛选">
+      <div class="rail-head">
+        <span class="label">类型 / Types</span>
+        <button class="text-btn" id="allBtn" type="button">全部</button>
+      </div>
+      <div class="type-list" id="typeList"></div>
+      <div class="rail-note">
+        <strong id="visibleCount">3,291</strong> 条当前可见。<br>
+        颜色对应十五类候选；点击类型可隐藏或显示。每一点只表示一条分类记录。
+      </div>
+    </aside>
+
+    <section class="stage panel" aria-label="知识图谱画布">
+      <canvas id="graph"></canvas>
+      <div class="stage-hint" id="hint">滚轮缩放 · 拖拽节点/空白 · 点击查看</div>
+      <div class="tooltip" id="tooltip" role="status"></div>
+    </section>
+
+    <aside class="detail panel" id="detail" aria-live="polite"></aside>
+  </main>
+
+  <footer class="foot">
+    <span>底图数据：蒸馏队列 · 3,291 条候选 · 15 类</span>
+    <span>力导向网络 · 15 类</span>
+  </footer>
+</div>
+
+<script>
+const DATA = __KG_DATA__;
+
+const TYPE_META = {
+  person: { zh: '人物', color: '--c-person' },
+  family: { zh: '家族', color: '--c-family' },
+  institution: { zh: '机构', color: '--c-institution' },
+  'political-entity': { zh: '政治', color: '--c-political-entity' },
+  civilization: { zh: '文明', color: '--c-civilization' },
+  culture: { zh: '文化', color: '--c-culture' },
+  place: { zh: '地点', color: '--c-place' },
+  building: { zh: '建筑', color: '--c-building' },
+  work: { zh: '作品', color: '--c-work' },
+  publication: { zh: '出版', color: '--c-publication' },
+  archive: { zh: '档案', color: '--c-archive' },
+  term: { zh: '术语', color: '--c-term' },
+  concept: { zh: '观念', color: '--c-concept' },
+  event: { zh: '事件', color: '--c-event' },
+  procedure: { zh: '工序', color: '--c-procedure' }
+};
+const TYPE_ORDER = Object.keys(TYPE_META);
+const TYPE_COUNTS = {};
+const BY_TYPE = {};
+TYPE_ORDER.forEach(t => { BY_TYPE[t] = []; });
+DATA.forEach(d => { TYPE_COUNTS[d.type] = (TYPE_COUNTS[d.type] || 0) + 1; BY_TYPE[d.type].push(d); });
+const TOTAL = DATA.length;
+const CHAPTER_COUNTS = {};
+DATA.forEach(d => { CHAPTER_COUNTS[d.chapter] = (CHAPTER_COUNTS[d.chapter] || 0) + 1; });
+
+const canvas = document.getElementById('graph');
+const ctx = canvas.getContext('2d');
+const tooltip = document.getElementById('tooltip');
+const detail = document.getElementById('detail');
+const searchInput = document.getElementById('search');
+const visibleCount = document.getElementById('visibleCount');
+const hint = document.getElementById('hint');
+
+const state = {
+  active: new Set(TYPE_ORDER),
+  query: '',
+  selected: null,
+  hover: null,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
+  dragging: false,
+  moved: false,
+  lastX: 0,
+  lastY: 0
+};
+
+let W = 0, H = 0, DPR = 1;
+let hubs = {};
+let nodes = [];
+let raf = 0;
+
+function css(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+function typeColor(type) { return css(TYPE_META[type].color); }
+function fmt(n) { return n.toLocaleString('zh-CN'); }
+
+function layout() {
+  const rect = canvas.getBoundingClientRect();
+  W = Math.max(1, rect.width);
+  H = Math.max(1, rect.height);
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  const cx = W / 2, cy = H / 2;
+  const minDim = Math.min(W, H);
+  const rMin = minDim * 0.105;
+  const rMax = minDim * 0.405;
+  const midR = (rMin + rMax) / 2;
+  const sector = (Math.PI * 2) / TYPE_ORDER.length;
+  const margin = 0.045;
+
+  hubs = {};
+  TYPE_ORDER.forEach((type, i) => {
+    const start = -Math.PI / 2 + i * sector;
+    const mid = start + sector / 2;
+    hubs[type] = {
+      type,
+      start,
+      end: start + sector,
+      mid,
+      x: cx + Math.cos(mid) * midR,
+      y: cy + Math.sin(mid) * midR,
+      rMin,
+      rMax,
+      count: TYPE_COUNTS[type] || 0
+    };
+  });
+
+  nodes = DATA.map(d => {
+    const hub = hubs[d.type];
+    const list = BY_TYPE[d.type];
+    const idx = list.indexOf(d);
+    const count = Math.max(1, list.length);
+    const rings = Math.max(1, Math.ceil(Math.sqrt(count)));
+    const ring = Math.floor(idx / rings);
+    const pos = idx % rings;
+    const sectorWidth = hub.end - hub.start - margin * 2;
+    const angle = hub.start + margin + ((pos + 0.5) / rings) * sectorWidth
+      + ((((idx * 53) % 17) / 17) - 0.5) * (sectorWidth / rings) * 0.62;
+    const rad = rMin + (rMax - rMin) * ((ring + 0.5) / rings)
+      + ((((idx * 29) % 13) / 13) - 0.5) * ((rMax - rMin) / rings) * 0.62;
+    const rad2 = rad;
+    return {
+      ...d,
+      x: cx + Math.cos(angle) * rad2,
+      y: cy + Math.sin(angle) * rad2,
+      baseX: cx + Math.cos(angle) * rad2,
+      baseY: cy + Math.sin(angle) * rad2,
+      angle,
+      visible: true
+    };
+  });
+  visibleCount.textContent = fmt(TOTAL);
+}
+
+function worldToScreen(x, y) {
+  return { x: x * state.zoom + state.panX, y: y * state.zoom + state.panY };
+}
+function screenToWorld(x, y) {
+  return { x: (x - state.panX) / state.zoom, y: (y - state.panY) / state.zoom };
+}
+
+function matches(n) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  return (n.title + ' ' + n.name + ' ' + n.chapter + ' ' + n.type).toLowerCase().includes(q);
+}
+function isVisible(n) {
+  return state.active.has(n.type) && matches(n);
+}
+
+function draw() {
+  raf = 0;
+  const bg = css('--bg');
+  const panel = css('--panel');
+  const ink = css('--ink');
+  const muted = css('--muted');
+  const line = css('--line');
+  const accent = css('--accent');
+  const colors = {};
+  TYPE_ORDER.forEach(t => { colors[t] = typeColor(t); });
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = panel;
+  ctx.fillRect(0, 0, W, H);
+
+  const cx = W / 2, cy = H / 2;
+  const minDim = Math.min(W, H);
+  const rMin = minDim * 0.105;
+  const rMax = minDim * 0.405;
+
+  ctx.save();
+  ctx.translate(state.panX, state.panY);
+  ctx.scale(state.zoom, state.zoom);
+
+  // sectors
+  TYPE_ORDER.forEach((type, i) => {
+    const h = hubs[type];
+    const c = colors[type];
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, rMax + 4, h.start, h.end);
+    ctx.closePath();
+    ctx.fillStyle = hexA(c, 0.035);
+    ctx.fill();
+    ctx.strokeStyle = hexA(c, 0.14);
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+  });
+
+  // rings
+  [0.25, 0.5, 0.75, 1].forEach(t => {
+    ctx.beginPath();
+    ctx.arc(cx, cy, rMin + (rMax - rMin) * t, 0, Math.PI * 2);
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 0.6;
+    ctx.stroke();
+  });
+
+  // edges
+  ctx.lineWidth = 0.6;
+  nodes.forEach(n => {
+    if (!isVisible(n)) return;
+    const h = hubs[n.type];
+    ctx.beginPath();
+    ctx.moveTo(h.x, h.y);
+    ctx.lineTo(n.x, n.y);
+    ctx.strokeStyle = hexA(colors[n.type], state.hover === n ? 0.55 : 0.055);
+    ctx.stroke();
+  });
+
+  // nodes
+  nodes.forEach(n => {
+    if (!isVisible(n)) return;
+    const isHover = state.hover === n;
+    const isSel = state.selected === n;
+    const q = state.query && matches(n);
+    const base = n.type === 'person' ? 1.55 : 1.7;
+    const r = (isSel ? 5.4 : isHover ? 3.8 : q ? 2.8 : base) / Math.sqrt(state.zoom * 0.6 + 0.4);
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, Math.max(0.9, r), 0, Math.PI * 2);
+    ctx.fillStyle = hexA(colors[n.type], isSel || isHover ? 0.98 : q ? 0.95 : 0.78);
+    ctx.fill();
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r + 4.5, 0, Math.PI * 2);
+      ctx.strokeStyle = colors[n.type];
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  });
+
+  // hubs
+  TYPE_ORDER.forEach(type => {
+    const h = hubs[type];
+    const c = colors[type];
+    const active = state.active.has(type);
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = active ? c : hexA(c, 0.25);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, 8, 0, Math.PI * 2);
+    ctx.strokeStyle = hexA(c, active ? 0.35 : 0.12);
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    const labelR = rMax + 22;
+    const lx = cx + Math.cos(h.mid) * labelR;
+    const ly = cy + Math.sin(h.mid) * labelR;
+    const align = Math.cos(h.mid) > 0.2 ? 'left' : Math.cos(h.mid) < -0.2 ? 'right' : 'center';
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.font = '600 11px "IBM Plex Sans", sans-serif';
+    ctx.fillStyle = active ? ink : hexA(ink, 0.3);
+    ctx.fillText(TYPE_META[type].zh, lx, ly - 5);
+    ctx.font = '9px "IBM Plex Mono", monospace';
+    ctx.fillStyle = active ? muted : hexA(muted, 0.3);
+    ctx.fillText(fmt(TYPE_COUNTS[type] || 0), lx, ly + 9);
+  });
+
+  // center
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '500 34px Spectral, Georgia, serif';
+  ctx.fillStyle = ink;
+  ctx.fillText(fmt(TOTAL), cx, cy - 7);
+  ctx.font = '9px "IBM Plex Mono", monospace';
+  ctx.fillStyle = muted;
+  ctx.fillText('15 CLASSES · 3,291 CANDIDATES', cx, cy + 20);
+
+  ctx.restore();
+}
+
+function hexA(color, alpha) {
+  const c = color.trim();
+  if (c.startsWith('#')) {
+    const h = c.slice(1);
+    const full = h.length === 3 ? h.split('').map(x => x + x).join('') : h;
+    const n = parseInt(full, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+  }
+  return c;
+}
+
+function requestDraw() {
+  if (!raf) raf = requestAnimationFrame(draw);
+}
+
+function renderTypeList() {
+  const wrap = document.getElementById('typeList');
+  wrap.innerHTML = '';
+  TYPE_ORDER.forEach(type => {
+    const btn = document.createElement('button');
+    btn.className = 'type-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', state.active.has(type) ? 'true' : 'false');
+    btn.dataset.type = type;
+    btn.innerHTML = `<span class="dot" style="--dot: var(${TYPE_META[type].color})"></span><span>${TYPE_META[type].zh}</span><b>${fmt(TYPE_COUNTS[type] || 0)}</b>`;
+    btn.addEventListener('click', () => {
+      if (state.active.has(type)) state.active.delete(type);
+      else state.active.add(type);
+      btn.setAttribute('aria-pressed', state.active.has(type) ? 'true' : 'false');
+      updateVisible();
+      requestDraw();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function updateVisible() {
+  let count = 0;
+  nodes.forEach(n => {
+    n.visible = isVisible(n);
+    if (n.visible) count++;
+  });
+  visibleCount.textContent = fmt(count);
+  if (state.selected && !state.selected.visible) {
+    state.selected = null;
+    renderDetail();
+  }
+}
+
+function renderDetail() {
+  if (!state.selected) {
+    const chapters = Object.entries(CHAPTER_COUNTS).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    detail.innerHTML = `
+      <div class="detail-head"><span class="label">图谱说明</span><span class="label">Atlas</span></div>
+      <span class="big" style="display:block;font-family:var(--display);font-size:42px;line-height:1;margin-bottom:8px;color:var(--ink)">${fmt(TOTAL)}</span>
+      <p class="empty">条候选分布在十五类扇形中，每个点对应一条分类记录。点击任一节点读取题名、类型与来源章。</p>
+      <div class="chapter-list">
+        ${chapters.map(([name, n]) => `<div class="chapter-row"><span>${name}</span><b>${fmt(n)}</b></div>`).join('')}
+      </div>
+      <div class="meta"><div class="meta-row"><dt>数据</dt><dd>蒸馏队列.csv · 3,291 条</dd></div><div class="meta-row"><dt>分类</dt><dd>15 类知识元体系</dd></div></div>
+    `;
+    return;
+  }
+  const n = state.selected;
+  detail.innerHTML = `
+    <div class="detail-head"><span class="label">选中节点</span><button class="text-btn" id="clearSel" type="button">清除</button></div>
+    <span class="chip"><span class="dot" style="--dot: var(${TYPE_META[n.type].color})"></span>${TYPE_META[n.type].zh} · ${n.type}</span>
+    <h2>${escapeHtml(n.title)}</h2>
+    <p class="en">${escapeHtml(n.name || '—')}</p>
+    <div class="meta">
+      <div class="meta-row"><dt>类型</dt><dd>${TYPE_META[n.type].zh} · ${n.type}</dd></div>
+      <div class="meta-row"><dt>来源</dt><dd>${escapeHtml(n.chapter || '未标注')}</dd></div>
+      <div class="meta-row"><dt>ID</dt><dd>${escapeHtml(n.id)}</dd></div>
+    </div>
+  `;
+  document.getElementById('clearSel').addEventListener('click', () => {
+    state.selected = null;
+    renderDetail();
+    requestDraw();
+  });
+}
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function pickNode(sx, sy) {
+  const w = screenToWorld(sx, sy);
+  let best = null;
+  let bestD = Infinity;
+  const threshold = 9 / state.zoom;
+  for (const n of nodes) {
+    if (!isVisible(n)) continue;
+    const dx = n.x - w.x;
+    const dy = n.y - w.y;
+    const d = dx * dx + dy * dy;
+    if (d < threshold * threshold && d < bestD) {
+      bestD = d;
+      best = n;
+    }
+  }
+  return best;
+}
+
+function pointerPos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  const p = pointerPos(e);
+  state.dragging = true;
+  state.moved = false;
+  state.lastX = p.x;
+  state.lastY = p.y;
+  canvas.classList.add('dragging');
+});
+canvas.addEventListener('pointermove', e => {
+  const p = pointerPos(e);
+  if (state.dragging) {
+    const dx = p.x - state.lastX;
+    const dy = p.y - state.lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 1) state.moved = true;
+    state.panX += dx;
+    state.panY += dy;
+    state.lastX = p.x;
+    state.lastY = p.y;
+    requestDraw();
+    return;
+  }
+  const n = pickNode(p.x, p.y);
+  state.hover = n;
+  if (n) {
+    tooltip.style.display = 'block';
+    tooltip.style.left = p.x + 'px';
+    tooltip.style.top = p.y + 'px';
+    tooltip.innerHTML = `<strong>${escapeHtml(n.title)}</strong><span>${TYPE_META[n.type].zh} · ${escapeHtml(n.chapter || '')}</span>`;
+    canvas.style.cursor = 'pointer';
+  } else {
+    tooltip.style.display = 'none';
+    canvas.style.cursor = state.dragging ? 'grabbing' : 'grab';
+  }
+  requestDraw();
+});
+canvas.addEventListener('pointerup', e => {
+  const p = pointerPos(e);
+  state.dragging = false;
+  canvas.classList.remove('dragging');
+  if (!state.moved) {
+    const n = pickNode(p.x, p.y);
+    state.selected = n;
+    renderDetail();
+    requestDraw();
+  }
+});
+canvas.addEventListener('pointerleave', () => {
+  state.hover = null;
+  tooltip.style.display = 'none';
+  requestDraw();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const p = pointerPos(e);
+  const before = screenToWorld(p.x, p.y);
+  const factor = Math.exp(-e.deltaY * 0.0012);
+  const next = Math.max(0.7, Math.min(6, state.zoom * factor));
+  state.zoom = next;
+  const after = screenToWorld(p.x, p.y);
+  state.panX += (after.x - before.x) * state.zoom;
+  state.panY += (after.y - before.y) * state.zoom;
+  requestDraw();
+}, { passive: false });
+canvas.addEventListener('dblclick', () => {
+  state.zoom = 1;
+  state.panX = 0;
+  state.panY = 0;
+  requestDraw();
+});
+
+searchInput.addEventListener('input', () => {
+  state.query = searchInput.value.trim();
+  updateVisible();
+  requestDraw();
+});
+document.getElementById('allBtn').addEventListener('click', () => {
+  TYPE_ORDER.forEach(t => state.active.add(t));
+  document.querySelectorAll('.type-btn').forEach(b => b.setAttribute('aria-pressed', 'true'));
+  searchInput.value = '';
+  state.query = '';
+  updateVisible();
+  requestDraw();
+});
+
+window.addEventListener('resize', () => {
+  layout();
+  updateVisible();
+  requestDraw();
+});
+new ResizeObserver(() => {
+  layout();
+  updateVisible();
+  requestDraw();
+}).observe(canvas.parentElement);
+
+const mo = new MutationObserver(() => requestDraw());
+mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+if (window.matchMedia) {
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', requestDraw);
+}
+
+renderTypeList();
+layout();
+updateVisible();
+renderDetail();
+requestDraw();
+</script>

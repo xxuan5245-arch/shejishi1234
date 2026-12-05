@@ -1,0 +1,539 @@
+<title>NEBULA 知识图谱</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #05060f;
+    --panel: rgba(10, 14, 26, .76);
+    --panel-2: rgba(20, 27, 46, .72);
+    --ink: #e9efff;
+    --muted: #8997b7;
+    --faint: #5b6885;
+    --line: rgba(130, 160, 255, .12);
+    --line-strong: rgba(130, 195, 255, .28);
+    --accent: #65e2ff;
+    --accent-soft: rgba(101, 226, 255, .12);
+    --violet: #9d8cff;
+    --c-person: #6ea8ff;
+    --c-family: #34d399;
+    --c-institution: #b388ff;
+    --c-political-entity: #ff9f6e;
+    --c-civilization: #ffd166;
+    --c-culture: #a3e635;
+    --c-place: #22d3ee;
+    --c-building: #d4a373;
+    --c-work: #fbbf24;
+    --c-publication: #c084fc;
+    --c-archive: #94a3b8;
+    --c-term: #60a5fa;
+    --c-concept: #a78bfa;
+    --c-event: #fb7185;
+    --c-procedure: #2dd4bf;
+    --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+    --display: "Space Grotesk", "IBM Plex Sans", sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding-left: max(0px, env(safe-area-inset-left, 0px));
+    padding-right: max(0px, env(safe-area-inset-right, 0px));
+    overflow: hidden;
+  }
+  .app { height: 100%; display: flex; flex-direction: column; }
+
+  .topbar {
+    position: relative;
+    z-index: 10;
+    flex: 0 0 64px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 20px;
+    background: rgba(5, 7, 15, .82);
+    border-bottom: 1px solid rgba(130, 160, 255, .10);
+    backdrop-filter: blur(20px);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 252px;
+  }
+  .orb {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, #e8fdff 0 6%, #7deaff 22%, #6a5cff 54%, #211447 78%, #090817 100%);
+    box-shadow:
+      0 0 18px rgba(101, 226, 255, .55),
+      0 0 42px rgba(125, 92, 255, .25),
+      inset 0 0 10px rgba(255, 255, 255, .25);
+  }
+  .orb::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid rgba(125, 210, 255, .22);
+  }
+  .brand-copy { min-width: 0; }
+  .brand-title {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .brand-title span { color: var(--accent); font-weight: 500; letter-spacing: .04em; }
+  .brand-sub {
+    margin-top: 5px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .search {
+    position: relative;
+    flex: 1;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  .search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 13px;
+    height: 13px;
+    stroke: var(--faint);
+    fill: none;
+    stroke-width: 1.7;
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: 38px;
+    padding: 0 42px 0 38px;
+    border: 1px solid rgba(130, 160, 255, .17);
+    border-radius: 999px;
+    background: rgba(12, 18, 32, .68);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus {
+    border-color: rgba(101, 226, 255, .55);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search kbd {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 8px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 2px 4px;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .top-count {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .top-count b { color: var(--ink); font-weight: 500; }
+  .btn {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid rgba(130, 160, 255, .20);
+    border-radius: 999px;
+    background: rgba(16, 23, 40, .55);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: var(--line-strong); background: var(--accent-soft); }
+
+  .workspace {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 46% 42% at 20% 26%, rgba(72, 58, 170, .18), transparent 68%),
+      radial-gradient(ellipse 40% 38% at 78% 70%, rgba(16, 120, 148, .14), transparent 70%),
+      radial-gradient(ellipse 36% 32% at 58% 38%, rgba(110, 60, 160, .10), transparent 74%),
+      #05060f;
+  }
+  .workspace::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(190, 220, 255, .45), transparent 100%),
+      radial-gradient(1px 1px at 28% 72%, rgba(160, 200, 255, .35), transparent 100%),
+      radial-gradient(1.2px 1.2px at 64% 22%, rgba(220, 230, 255, .4), transparent 100%),
+      radial-gradient(1px 1px at 82% 58%, rgba(160, 220, 255, .35), transparent 100%),
+      radial-gradient(1px 1px at 44% 84%, rgba(200, 210, 255, .30), transparent 100%);
+    background-size: 340px 300px, 420px 380px, 500px 440px, 380px 420px, 460px 360px;
+    opacity: .55;
+  }
+  #graph {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  #graph.dragging { cursor: grabbing; }
+
+  .panel {
+    position: absolute;
+    z-index: 4;
+    left: 16px;
+    top: 16px;
+    bottom: 16px;
+    width: 252px;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 11px 12px;
+    border: 1px solid rgba(130, 160, 255, .13);
+    border-radius: 13px;
+    background: linear-gradient(180deg, rgba(15, 21, 38, .82), rgba(8, 11, 22, .76));
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .38);
+    backdrop-filter: blur(20px);
+  }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 6px 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 9px;
+  }
+  .panel-head strong {
+    font-family: var(--display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    color: var(--accent);
+  }
+  .panel-head span {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+  .type-list {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 2px;
+  }
+  .type-row {
+    display: grid;
+    grid-template-columns: 9px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .type-row:hover { color: var(--ink); background: rgba(130, 160, 255, .06); }
+  .type-row[aria-pressed="true"] {
+    color: var(--ink);
+    background: linear-gradient(90deg, rgba(80, 170, 255, .16), rgba(80, 170, 255, .04));
+    border-color: rgba(101, 226, 255, .22);
+  }
+  .type-row[aria-pressed="true"] .dot {
+    box-shadow: 0 0 10px var(--dot), 0 0 20px var(--dot);
+  }
+  .type-row .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 7px var(--dot);
+  }
+  .type-row b {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  .type-row[aria-pressed="true"] b { color: var(--accent); }
+  .panel-foot {
+    margin-top: 10px;
+    padding: 10px 6px 0;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 9px;
+    line-height: 1.65;
+  }
+
+  .detail {
+    position: absolute;
+    z-index: 6;
+    right: 16px;
+    top: 16px;
+    width: 296px;
+    max-height: calc(100% - 32px);
+    overflow: auto;
+    padding: 15px 16px;
+    border: 1px solid rgba(130, 195, 255, .24);
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(14, 20, 36, .94), rgba(7, 10, 20, .94));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .48);
+    backdrop-filter: blur(18px);
+  }
+  .detail[hidden] { display: none; }
+  .detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .chip .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 8px var(--dot);
+  }
+  .close {
+    border: 0;
+    background: none;
+    color: var(--faint);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .close:hover { color: var(--ink); }
+  .detail h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .detail .en {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .detail-meta {
+    display: grid;
+    gap: 5px;
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .detail-meta b { color: var(--ink); font-weight: 400; }
+  .rel-head {
+    margin: 12px 0 7px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .rel-list { display: flex; flex-direction: column; gap: 3px; }
+  .rel-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    padding: 5px 6px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 10.5px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .rel-item:hover { color: var(--ink); background: rgba(130, 160, 255, .07); border-color: var(--line); }
+  .rel-item .dot {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 5px;
+    border-radius: 50%;
+    background: var(--dot);
+    box-shadow: 0 0 6px var(--dot);
+  }
+
+  .tooltip {
+    position: absolute;
+    z-index: 7;
+    display: none;
+    max-width: 280px;
+    padding: 7px 10px;
+    border: 1px solid rgba(130, 195, 255, .26);
+    border-radius: 6px;
+    background: rgba(9, 13, 24, .96);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .45);
+    pointer-events: none;
+    transform: translate(12px, 12px);
+  }
+  .tooltip strong {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .tooltip span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 8.5px;
+  }
+  .hint {
+    position: absolute;
+    left: 286px;
+    bottom: 12px;
+    color: rgba(110, 130, 170, .55);
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: .03em;
+    pointer-events: none;
+  }
+  .empty {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10px;
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    body { overflow: auto; }
+    .app { height: auto; min-height: 100%; }
+    .topbar {
+      flex: 0 0 auto;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+    .brand { min-width: 0; }
+    .search { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
+    .top-actions { margin-left: 0; }
+    .workspace { height: 68vh; min-height: 480px; }
+    .panel {
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 210px;
+      padding: 12px 9px;
+    }
+    .hint { left: 232px; }
+    .detail {
+      right: 10px;
+      top: 10px;
+      width: min(280px, calc(100% - 20px));
+    }
+  }
+  @media (max-width: 520px) {
+    .panel {
+      right: 10px;
+      width: auto;
+      bottom: auto;
+      max-height: 40%;
+    }
+    .type-list { display: grid; grid-template-columns: 1fr 1fr; }
+    .hint { display: none; }
+    .detail { top: auto; bottom: 10px; max-height: 45%; }
+  }
+</style>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="brand-copy">
+        <div class="brand-title">NEBULA <span>知识图谱</span></div>
+        <div class="brand-sub">世界设计史 · 第 1 卷 · 15 类 · <span id="brandCount">2,500</span> 个知识元</div>
+      </div>
+    </div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg>
+      <input id="search" type="search" placeholder="搜索知识元、英文名或标签..." autocomplete="off" aria-label="搜索知识元">
+      <kbd>↵</kbd>
+    </div>
+    <div class="top-actions">
+      <span class="top-count" id="topCount"><b>2,500</b> 节点 · <b>2,936</b> 关系</span>
+      <button class="btn" id="reset" type="button">复位</button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <canvas id="graph"></canvas>
+    <aside class="panel" aria-label="知识元分类">
+      <div class="panel-head"><strong>CONSTELLATIONS</strong><span>分类星群</span></div>
+      <div class="type-list" id="typeList"></div>
+      <div class="panel-foot">15 类来自蒸馏台账。颜色只作分类辅助，节点位置由章节与关联关系决定。</div>
+    </aside>
+    <div class="hint">滚轮缩放 · 拖拽平移 · 点击节点查看关联</div>
+    <div class="tooltip" id="tooltip" role="status"></div>
+    <div class="detail" id="detail" hidden></div>
+  </div>
+</div>
+<script>
+__KG_SCRIPT__
+</script>

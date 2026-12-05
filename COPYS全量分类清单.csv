@@ -1,0 +1,258 @@
+﻿分类编号,分类名称,角色,阶段,相对路径
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/.agents/guards/apply-gates.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/.agents/guards/automation-risk-policy.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/.agents/guards/state-honesty.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/.agents/pipeline.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/dimension-registry.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/domain-registry.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/index.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/naming-conventions.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/taxonomy-registry.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/01-domain/workflow-overrides.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/AGENTS.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/CLAUDE.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/README.md
+01,总纲与领域规则,R1,G,knowledge-distillation-workflow/REUSE.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/coding-execution-principles.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/index-layering-contract.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/mainline-only-git-governance.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/runtime-artifact-retention.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/runtime-state-machine.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/script-governance.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/skill-registry-schema.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/upgrade-acceptance-gates.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/references/work-package-contract.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/00-coordination/system-upgrade/SKILL.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/body-template.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/citation.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/distillation-system-contract.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/hierarchy-field.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/knowledge-unit-field-contract.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/model-semantic-processing.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/relation-types.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/relation-types.yml
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/references/taxonomy.md
+02,协调与摄入契约,R1,S1–S3,knowledge-distillation-workflow/.agents/skills/01-intake/ingest/SKILL.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/references/api-verification.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/references/cascade.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/references/no-data-and-browser-research.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/references/result-handling.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/references/type-verification.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/03-verification/verify/SKILL.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/audit-confidence/SKILL.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/lint/references/claim-evidence-governance.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/lint/references/relation-governance.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/lint/SKILL.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/README.md
+03,验证与质量契约,R1,S4–S6,knowledge-distillation-workflow/.agents/skills/05-quality/reconcile/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/06-growth/build-hierarchy/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/06-growth/enrich/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/06-growth/evolve-hierarchy/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/06-growth/README.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/06-growth/synthesize/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/07-output/compose/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/07-output/query/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/07-output/README.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/07-output/retrospect/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/08-inspection/encoding-check/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/08-inspection/inspector/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/08-inspection/read-full/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/08-inspection/system-review/SKILL.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/09-display/knowledge-graph/references/data-schema.md
+04,成长、输出与检查契约,R1,S7–S9,knowledge-distillation-workflow/.agents/skills/09-display/knowledge-graph/SKILL.md
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/_evidence_policy.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/_relation_schema.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/_source_fingerprint.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/_verification_targets.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/audit_relation_consistency.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/build_isolated_unit_ledger.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/build_relation_index.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/evidence_batch_runner.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/generate_relation_evidence_candidates.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/plan_relation_candidates.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/plan_verification_batch.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/summarize_relation_review_queue.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/validate_processing_package.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_apply_evidence.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_collect_lcnaf.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_collect_openalex.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_collect_openlibrary.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_collect_wikidata.py
+05,来源·验证·关系执行器,R2,S1–S7,knowledge-distillation-workflow/scripts/verify_collect_wikipedia.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/_runtime_state.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/agent_guard.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/apply_topic_memberships.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/audit_content_quality.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/audit_repo.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/audit_rule_drift.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/audit_system_upgrade_chain.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/audit_unverified_queue.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_discovery_index.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_enrich_inventory.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_generated_projection_manifest.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_knowledge_graph_data.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_output_gallery.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_runtime_index.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/build_translation_index.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/generate_claim_support_candidates.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/generate_governance_backlog.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/hierarchy_stress_test.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/pre_commit_check.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/README.md
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/run_sync_closure.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/skill_registry.py
+06,质量·成长·运行·输出·门禁执行器,R2,G、S8–S9,knowledge-distillation-workflow/scripts/write_current_health.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_agent_guard.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_agent_project_adapters.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_apply_topic_memberships.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_content_quality.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_relation_consistency.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_repo_processing_profiles.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_repo_snapshot.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_repo_translation_index.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_repo_verification_semantics.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_rule_drift.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_audit_system_upgrade_chain.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_discovery_index.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_enrich_inventory.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_isolated_unit_ledger.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_knowledge_graph_data.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_output_gallery.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_relation_index.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_runtime_index.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_build_translation_index.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_current_taxonomy_routing.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_evidence_batch_runner.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_generate_claim_support_candidates.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_generate_governance_backlog.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_generate_relation_evidence_candidates.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_governance_state_honesty.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_hierarchy_review_recall.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_knowledge_maturity.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_plan_relation_candidates.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_plan_verification_batch.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_run_sync_closure.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_skill_registry.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_summarize_relation_review_queue.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_validate_processing_package.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_verification_targets.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_verify_apply_evidence.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_verify_collect_lcnaf.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_verify_collect_openalex.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_verify_collect_openlibrary.py
+07,测试,R3,G,knowledge-distillation-workflow/tests/test_write_current_health.py
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/02-sources/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/02-sources/_catalog.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/03-processing/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/03-processing/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/claim-registry.yml
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/conflicts/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/relation-candidates.yml
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/relation-index.yml
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/translation-index.yml
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/quality/verification-log.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/dimensions/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/dimensions/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/domains/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/domains/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/hierarchy/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/taxonomy/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/themes/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/themes/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/topics/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/structure/topics/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/events/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/institutions/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/persons/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/places/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/procedures/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/publications/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/terms/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/04-knowledge/units/works/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/drafts/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/drafts/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/exports/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/index/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/index/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/output-registry.yml
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/05-outputs/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/automation/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/checkpoints/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/checkpoints/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/eval/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/governance/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/README.md
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/state/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/traces/.gitkeep
+08,数据骨架,R4,S1–S9,knowledge-distillation-workflow/06-runtime/traces/README.md
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/automation/index.md
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/eval/query-eval-set.jsonl
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/governance/governance-backlog.md
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/governance/relation-generic-explicit-baseline.jsonl
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/governance/system-upgrade-log.md
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/governance/taxonomy-migration-map.json
+09,运行状态与治理账本,R5,G,knowledge-distillation-workflow/06-runtime/state/skill-registry.json
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.agents/settings.json
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/settings.json
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/audit-confidence
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/build-hierarchy
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/compose
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/encoding-check
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/enrich
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/evolve-hierarchy
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/ingest
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/inspector
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/knowledge-graph
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/lint
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/query
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/read-full
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/reconcile
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/retrospect
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/synthesize
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/system-review
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/system-upgrade
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.claude/skills/verify
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.codex/hooks.json
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.gitattributes
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.github/workflows/quality.yml
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/.gitignore
+10,客户端适配与 CI,R6,G,knowledge-distillation-workflow/pyproject.toml
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/assets/cover-brinton-1914.png
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/assets/cover-lima-circles-2017.png
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/assets/cover-rendgen-history-2019.png
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/assets/ikd-mark.png
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph.html
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-2d.html
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-2d-data.js
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-2d-data.json
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-data.js
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-data.json
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/knowledge-graph-v2.css
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/vendor/d3.LICENSE.txt
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/vendor/d3.v7.9.0.min.js
+11,第三方依赖与展示资产,R8,S9,knowledge-distillation-workflow/05-outputs/vendor/README.md
+12,导出与验证工件,R7,G,all_copied_tests.log
+12,导出与验证工件,R7,G,all_copied_tests_with_isolated_fixtures.log
+12,导出与验证工件,R7,G,build_workflow_copy.py
+12,导出与验证工件,R7,G,extracted_file_integrity.log
+12,导出与验证工件,R7,G,knowledge-distillation-workflow/portable/run_tests.py
+12,导出与验证工件,R7,G,knowledge-distillation-workflow/portable/verify_copy.py
+12,导出与验证工件,R7,G,knowledge-distillation-workflow/workflow-copy-manifest.json
+12,导出与验证工件,R7,G,README.md
+12,导出与验证工件,R7,G,reuse-guide.md
+12,导出与验证工件,R7,G,run_portable_tests.py
+12,导出与验证工件,R7,G,SHA256SUMS.txt
+12,导出与验证工件,R7,G,skill_registry_and_references.log
+12,导出与验证工件,R7,G,validate_export.py
+12,导出与验证工件,R7,G,validation-report.json
+12,导出与验证工件,R7,G,validation-report.md
+12,导出与验证工件,R7,G,verify_copy.py
+12,导出与验证工件,R7,G,workflow-copy-manifest.json
+13,异构参考文档,R1（非权威）,—,知识蒸馏系统搭建手册.md
+14,本索引,—,—,知识蒸馏分类索引.md
+15,临时缓存,R9,—,__pycache__/verify_copy.cpython-314.pyc
+15,临时缓存,R9,—,knowledge-distillation-workflow/.pytest_cache/.gitignore
+15,临时缓存,R9,—,knowledge-distillation-workflow/.pytest_cache/CACHEDIR.TAG
+15,临时缓存,R9,—,knowledge-distillation-workflow/.pytest_cache/README.md
+15,临时缓存,R9,—,knowledge-distillation-workflow/.pytest_cache/v/cache/lastfailed
+15,临时缓存,R9,—,knowledge-distillation-workflow/.pytest_cache/v/cache/nodeids
