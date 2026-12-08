@@ -2,7 +2,8 @@
 """Assemble the standalone NEBULA knowledge graph HTML.
 
 Reads the existing node data, local D3 build, Nebula template and renderer,
-then writes 文献仓库/知识图谱.html. No node or relation data is modified.
+then writes 文献仓库/知识图谱.html and the repository-root index.html.
+No node or relation data is modified.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ D3 = (
     / "d3.v7.9.0.min.js"
 )
 OUT = BASE / "知识图谱.html"
+ROOT_INDEX = BASE.parent / "index.html"
 
 
 def main() -> None:
@@ -35,7 +37,8 @@ def main() -> None:
     scripts = d3 + "\n</script>\n<script>\n" + renderer
     html = template.replace("__KG_SCRIPT__", scripts)
     OUT.write_text(html, encoding="utf-8", newline="\n")
-    print(f"Wrote {OUT} with {len(data)} source records (view selection runs in the page)")
+    ROOT_INDEX.write_text(html, encoding="utf-8", newline="\n")
+    print(f"Wrote {OUT} and {ROOT_INDEX} with {len(data)} source records (view selection runs in the page)")
 
 
 if __name__ == "__main__":
